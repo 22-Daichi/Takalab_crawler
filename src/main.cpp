@@ -5,8 +5,8 @@
 #define rightPwmCh 0
 #define leftPwmCh 1
 
-const char *SSID = "FS050W_1_DA85A1";
-const char *PASS = "34MG4D9B4DnT";
+const char *SSID = "safel-for-robot";
+const char *PASS = "0e72f27b80488";
 const uint16_t PORT = 50007;
 WiFiUDP udp;
 char rxbuf[256];
@@ -92,12 +92,16 @@ void onConnect()
 
 void setup()
 {
+  Serial.begin(9600);
+  Serial.println("Starting...");
   pinModeSetup();
+  Serial.println("Connecting to WiFi...");
   WiFi.mode(WIFI_STA);
   WiFi.begin(SSID, PASS);
   while (WiFi.status() != WL_CONNECTED)
   {
     delay(300);
+    Serial.print("waiting for connection...");
   }
   udp.begin(PORT);
   // Ps3.attach(notify);
